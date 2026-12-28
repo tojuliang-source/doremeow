@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Doremeow</title>
+<meta name="description" content="Doremeow：用貓咪剪影陪你練音準。唱歌看音高、聽鋼琴找音，還有挑戰評分。">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Doremeow">
+<meta property="og:title" content="Doremeow">
+<meta property="og:description" content="用貓咪剪影陪你練音準">
+<meta property="og:image" content="https://tojuliang-source.github.io/doremeow/icon-512.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--dim:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e5e5ea,#38383a);--fill:light-dark(#e9e9ee,#2c2c2e);--seg:light-dark(#fff,#636366);--sun:#ffb800;--link:var(--ink);--red:light-dark(#d70015,#ff6961);--ok:light-dark(#1f7a37,#30d158)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:24px 16px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0 4px 4px}
+h2{font-size:17px;font-weight:600;margin:0}
+.card{background:var(--card);border-radius:22px;padding:20px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{margin:0 4px 2px}h1{margin:0;font-size:0;line-height:0}.word{display:block;width:min(236px,70%);height:auto}
+:root{--face:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22170%20150%20684%20730%22%3E%3Cpath%20d%3D%22M232%20214C236%20168%20284%20156%20318%20188L420%20286C480%20270%20544%20270%20604%20286L706%20188C740%20156%20788%20168%20792%20214L806%20470C826%20520%20836%20560%20836%20604C836%20764%20696%20868%20512%20868S188%20764%20188%20604C188%20560%20198%20520%20218%20470Z%22/%3E%3C/svg%3E") center/contain no-repeat}
+#splash{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 8vw;transition:opacity .35s}
+#splash.out{opacity:0;pointer-events:none}#splash[hidden]{display:none}
+#splash svg{width:min(560px,100%);height:auto}#splash g path{stroke-dasharray:1 2;animation:write .5s cubic-bezier(.5,0,.3,1) backwards}
+#splash svg>path{transform-origin:880px 100px;animation:pop .35s cubic-bezier(.3,1.7,.5,1) 1.15s backwards}
+#splash p{margin:0;color:var(--dim);font-size:17px;letter-spacing:.3em;text-indent:.3em}#splash canvas{width:100vw;height:110px}
+#splash g path:nth-child(1){animation-delay:0.00s}#splash g path:nth-child(2){animation-delay:0.13s}#splash g path:nth-child(3){animation-delay:0.26s}#splash g path:nth-child(4){animation-delay:0.39s}#splash g path:nth-child(5){animation-delay:0.52s}#splash g path:nth-child(6){animation-delay:0.65s}#splash g path:nth-child(7){animation-delay:0.78s}#splash g path:nth-child(8){animation-delay:0.91s;animation-duration:.8s}
+@keyframes write{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}@keyframes pop{from{transform:scaleY(0)}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 1220 210" class="" role="img" aria-label="Doremeow"><g fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M30 58V200H66C112 200 138 172 138 129S112 58 66 58Z"/><path pathLength="1" d="M222 100A50 50 0 1 1 221.9 100Z"/><path pathLength="1" d="M306 200V104M306 150C306 118 326 102 354 104"/><path pathLength="1" d="M388 150H480C480 120 460 100 434 100S386 122 386 150S406 200 436 200C452 200 466 194 475 182"/><path pathLength="1" d="M520 200V104M520 146C520 116 536 101 558 101S592 116 592 144V200M592 146C592 116 608 101 630 101S664 116 664 144V200"/><path pathLength="1" d="M704 150H796C796 120 776 100 750 100S702 122 702 150S722 200 752 200C768 200 782 194 791 182"/><path pathLength="1" d="M880 100A50 50 0 1 1 879.9 100Z"/><path pathLength="1" d="M960 102L986 188C989 200 1000 200 1004 188L1026 118C1029 108 1037 108 1040 118L1062 188C1066 200 1077 200 1081 188L1112 92C1128 40 1186 30 1190 74C1192 100 1166 108 1160 90"/></g><path fill="currentColor" stroke="none" d="M832 116L829 66C829 57 838 54 844 60L876 90ZM928 116L931 66C931 57 922 54 916 60L884 90Z"/></svg><p>音為有你</p><canvas id="dash"></canvas></div>
+<style>
+#show{position:fixed;inset:0;z-index:15;background:var(--bg);text-align:center;overflow:hidden;animation:rise .3s ease-out}
+#show[hidden]{display:none}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+#stage{position:absolute;inset:0;width:100%;height:100%}
+#show>div{position:absolute;left:16px;right:16px}
+#shead{top:9%}#snum{font-size:clamp(120px,38vw,190px);font-weight:700;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#ssay{font-size:26px;font-weight:600;min-height:1.5em;margin-top:6px}#ssub{font-size:15px;color:var(--dim)}
+#sbtn{bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:688px;margin:auto}
+#sbtn #sagain{grid-column:1/-1}#sbtn button{min-height:50px;border-radius:25px;font-weight:600;background:var(--fill)}#sbtn #sagain{background:var(--ink);color:var(--bg)}
+</style>
+<div id="show" role="dialog" aria-modal="true" aria-label="挑戰成績" hidden><canvas id="stage"></canvas>
+<div id="shead"><div id="snum">0</div><div id="ssay" role="status"></div><div id="ssub"></div></div>
+<div id="sbtn"><button id="sagain">再挑戰一次</button><button id="shear">重聽對比</button><button id="sclose">看細節</button></div></div>
+<main>
+<header><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 1220 210" class="word" role="img" aria-label="Doremeow"><g fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M30 58V200H66C112 200 138 172 138 129S112 58 66 58Z"/><path pathLength="1" d="M222 100A50 50 0 1 1 221.9 100Z"/><path pathLength="1" d="M306 200V104M306 150C306 118 326 102 354 104"/><path pathLength="1" d="M388 150H480C480 120 460 100 434 100S386 122 386 150S406 200 436 200C452 200 466 194 475 182"/><path pathLength="1" d="M520 200V104M520 146C520 116 536 101 558 101S592 116 592 144V200M592 146C592 116 608 101 630 101S664 116 664 144V200"/><path pathLength="1" d="M704 150H796C796 120 776 100 750 100S702 122 702 150S722 200 752 200C768 200 782 194 791 182"/><path pathLength="1" d="M880 100A50 50 0 1 1 879.9 100Z"/><path pathLength="1" d="M960 102L986 188C989 200 1000 200 1004 188L1026 118C1029 108 1037 108 1040 118L1062 188C1066 200 1077 200 1081 188L1112 92C1128 40 1186 30 1190 74C1192 100 1166 108 1160 90"/></g><path fill="currentColor" stroke="none" d="M832 116L829 66C829 57 838 54 844 60L876 90ZM928 116L931 66C931 57 922 54 916 60L884 90Z"/></svg></h1></header>
+<style>
+.seg.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{min-height:44px}
+.pane{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.pane[hidden]{display:none}
+</style>
+<div class="seg tabs" role="group" aria-label="模式"><button id="t-free" aria-pressed="true">自由練習</button><button id="t-game" aria-pressed="false">挑戰</button></div>
+<p id="msg" role="alert" class="card" hidden></p>
+<div id="free" class="pane">
+
+<style>
+.read{text-align:center;padding:28px 20px 20px}
+#note{font-size:clamp(104px,30vw,152px);font-weight:600;line-height:1;letter-spacing:-.05em;height:1.04em;transition:color .2s,opacity .2s}
+#note small{font-size:.26em;font-weight:500;color:var(--dim);letter-spacing:0;margin-left:.15em}
+#say{font-size:20px;font-weight:600;min-height:1.5em}
+#hz{font-size:15px;color:var(--dim);min-height:1.5em;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok)}.off{color:var(--red)}.hold{opacity:.3}
+#bar{height:36px;margin:18px 6px 6px;position:relative;background:repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 5%) 0 50%/100% 10px no-repeat}
+#bar::before{content:"";position:absolute;left:20%;right:20%;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--ok)}
+#dot{position:absolute;top:2px;width:30px;height:32px;margin-left:-15px;background:var(--ink);-webkit-mask:var(--face);mask:var(--face);left:50%;transition:left .08s linear}
+#runner{display:block;width:100%;height:112px;margin-top:6px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+</style>
+<section class="card read">
+  <div id="note">–</div>
+  <div id="say" role="status">按「開始」，唱一個長音</div>
+  <div id="hz"></div>
+  <canvas id="runner" role="img" aria-label="貓咪剪影：唱得越準跑得越快"></canvas>
+  <div id="bar"><div id="dot"></div></div>
+  <div class="ends"><span>偏低</span><span>綠線內算準</span><span>偏高</span></div>
+</section>
+
+<style>
+#msg{margin:0;font-size:15px;color:var(--red)}#msg[hidden]{display:none}
+.oct{display:flex;background:var(--fill);border-radius:22px}
+.oct button{width:48px;height:44px;font-size:22px;line-height:1;color:var(--link)}
+.oct button:disabled{color:var(--dim);opacity:.5}
+#span{font-size:15px;color:var(--dim)}
+#keys{position:relative;height:clamp(150px,40vw,210px);margin-top:26px;user-select:none;-webkit-user-select:none}
+#keys button{position:absolute;top:0;padding:0 0 8px;display:flex;align-items:flex-end;justify-content:center;font-weight:500;transition:background .1s}
+.w{height:100%;width:calc(100%/16 - 2px);margin-left:1px;font-size:clamp(11px,2.9vw,15px);background:#fff;color:#1d1d1f;border-radius:3px 3px 7px 7px;box-shadow:inset 0 0 0 1px #d1d1d6}
+#keys .b{height:60%;width:4%;transform:translateX(-50%);background:#1d1d1f;color:#fff;font-size:clamp(10px,2.4vw,13px);line-height:1.1;border-radius:2px 2px 5px 5px;z-index:1;box-shadow:0 0 0 1px var(--card)}
+#keys .hit{background:#ffb3ae;color:#1d1d1f}#keys .hit.good{background:#9be8b0}
+#keys .ref{background:#ffd84d;color:#1d1d1f}
+#pin{position:absolute;top:-16px;bottom:0;width:2px;margin-left:-1px;background:#ff3b30;z-index:2;pointer-events:none;display:none}
+#pin::before{content:"";position:absolute;left:-10px;top:-8px;width:22px;height:23px;background:inherit;-webkit-mask:var(--face);mask:var(--face)}
+#pin.good{background:#28a745}
+</style>
+<section class="card" aria-label="16 個白鍵的鋼琴鍵盤，點琴鍵可聽標準音">
+  <div class="top"><div><h2>鍵盤</h2><span id="span"></span></div><div class="oct"><button id="down" aria-label="低八度">‹</button><button id="up" aria-label="高八度">›</button></div></div>
+  <div id="keys"></div>
+</section>
+
+<style>
+#roll{display:block;width:100%;height:340px}
+.top span{font-size:15px;color:var(--dim)}
+#clear{min-height:44px;padding:0 4px;color:var(--link);font-size:15px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sum b{display:block;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.sum span{font-size:13px;color:var(--dim)}
+</style>
+<section class="card">
+  <div class="top"><div><h2>音高軌跡</h2><span>最近 8 秒</span></div><button id="clear">清除</button></div>
+  <canvas id="roll" role="img" aria-label="音高軌跡圖"></canvas>
+  <div class="sum">
+    <div><b id="low">–</b><span>最低音</span></div>
+    <div><b id="high">–</b><span>最高音</span></div>
+    <div><b id="pct">–</b><span>唱準的時間</span></div>
+  </div>
+</section>
+
+</div>
+<style>
+.score{text-align:center;padding:24px 20px}
+#num{font-size:clamp(88px,26vw,128px);font-weight:600;line-height:1.05;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#num small{font-size:.22em;font-weight:500;letter-spacing:0;color:var(--dim);margin-left:.2em}
+#gsay{font-size:20px;font-weight:600;min-height:1.5em}
+#gsub{font-size:15px;color:var(--dim);min-height:1.5em}
+#rate{display:block;width:100%;height:58px;margin-top:12px}#rate[hidden]{display:none}
+#lane{display:block;width:100%;height:250px}
+#song{font:inherit;font-size:16px;color:var(--link);background:var(--fill);border:0;border-radius:12px;min-height:44px;padding:0 12px;max-width:60%}
+#again{min-height:44px;color:var(--link);font-size:15px;padding:0 4px}
+</style>
+<div id="game" class="pane" hidden>
+  <section class="card score"><div id="num">–</div><div id="gsay" role="status">先聽一次，再換你唱</div><div id="gsub"></div><canvas id="rate" role="img" aria-label="貓咪評等" hidden></canvas></section>
+  <section class="card">
+    <div class="top"><div><h2 id="gname"></h2><span>兩個八拍</span></div><button id="again">換一題</button></div>
+    <canvas id="lane" role="img" aria-label="旋律與你唱的音高"></canvas>
+  </section>
+  <section class="card set">
+    <div><label for="song">關卡</label><select id="song"></select></div>
+    <div role="group" aria-label="速度"><span>速度</span><span class="seg"><button data-set="bpm" data-v="76">慢</button><button data-set="bpm" data-v="96">中</button><button data-set="bpm" data-v="120">快</button></span></div>
+    <div role="group" aria-label="音域"><span>音域</span><span class="seg"><button data-set="root" data-v="48">低</button><button data-set="root" data-v="55">中</button><button data-set="root" data-v="60">高</button></span></div>
+  </section>
+</div>
+<style>
+.set{padding:4px 16px}
+.set>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.set>div+div{border-top:1px solid var(--line)}
+.seg{display:flex;background:var(--fill);border-radius:12px;padding:2px}
+.seg button{min-height:40px;padding:0 14px;border-radius:10px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--seg);font-weight:600;box-shadow:0 1px 4px #0002}
+.lev{width:150px;height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.lev b{display:block;height:100%;width:0;border-radius:3px;background:var(--ok)}
+.tip a{color:var(--link)}
+.tip{color:var(--dim);font-size:13px;margin:-6px 16px 0}
+</style>
+<section class="card set">
+  <div role="group" aria-label="音名"><span>音名</span><span class="seg"><button data-set="nm" data-v="abc">C D E</button><button data-set="nm" data-v="do">Do Re Mi</button></span></div>
+  <div role="group" aria-label="收音距離"><span>收音距離</span><span class="seg"><button data-set="sens" data-v="near">近</button><button data-set="sens" data-v="mid">中</button><button data-set="sens" data-v="far">遠</button></span></div>
+  <div><span>收音音量</span><span class="lev"><b id="lv"></b></span></div>
+</section>
+<style>
+#cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#cats button{border-radius:16px;padding:8px 0 8px;font-size:13px;color:var(--dim)}
+#cats canvas{display:block;width:100%;height:62px}
+#cats [aria-pressed=true]{background:var(--sun);color:#1d1d1f;font-weight:600}
+</style>
+<section class="card"><div class="top"><div><h2>選一隻貓</h2><span>牠會陪你唱</span></div></div><div id="cats"></div></section>
+<p class="tip">挑戰會等你開口，你唱的第一個音就是第一拍，之後照原曲速度走。只看音準：每個音差 30 音分以內拿滿分，差越多扣越多，慢半拍不扣分。周圍吵就改選「中」或「近」。點琴鍵，鋼琴會一直響，聽到你出聲半秒後自動停；再點同一鍵也可停止。挑戰時高或低一個八度也算對。標準音 A4 = 440 Hz。偏差在 ±30 音分內算準。聲音只在你的裝置上分析，不會上傳。挑戰時唱的那一段會暫存在這個頁面，用來和鋼琴一起重播，換關卡或關掉頁面就消失。鋼琴音源：Salamander Grand Piano，Alexander Holm，<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>，已裁短並轉檔。</p>
+</main>
+
+<style>
+.act{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.act div{max-width:688px;margin:auto;display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.act button{min-height:50px;border-radius:25px;font-weight:600;background:var(--fill);color:var(--link)}
+#go{background:var(--ink);color:var(--bg)}
+</style>
+<div class="act"><div><button id="go">開始</button><button id="demo">看示範</button></div></div>
+
+<script src="cat.js"></script>
+<script>
+/*PITCH*/
+// YIN pitch detector: returns Hz, or 0 when there is no clear single pitch.
+function detect(x, rate, gate = 0.0004, clear = 0.22){
+  const max = Math.floor(rate/65), min = Math.floor(rate/1100), W = x.length - max - 1;
+  let e = 0; for(let i=0;i<x.length;i++) e += x[i]*x[i];
+  if(Math.sqrt(e/x.length) < gate) return 0;
+  const d = new Float32Array(max+1); d[0] = 1; let sum = 0;
+  for(let t=1;t<=max;t++){
+    let s = 0; for(let i=0;i<W;i+=2){ const v = x[i]-x[i+t]; s += v*v }
+    sum += s; d[t] = sum ? s*t/sum : 1;
+  }
+  for(let t=min;t<max;t++) if(d[t] < clear){
+    while(t+1<max && d[t+1]<d[t]) t++;
+    const a=d[t-1], b=d[t], c=d[t+1], q=a-2*b+c;
+    return rate/(t + (q ? (a-c)/(2*q) : 0));
+  }
+  return 0;
+}
+/*END*/
+{
+const $ = i => document.getElementById(i);
+const N = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const S = ['Do','升 Do','Re','升 Re','Mi','Fa','升 Fa','Sol','升 Sol','La','升 La','Si'];
+const X = [.5,1,1.5,2,2.5,3.5,4,4.5,5,5.5,6,6.5,7.5];
+const D = ['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const cfg = {nm:'abc', sens:'far', bpm:'96', root:'48', song:'star', cat:'mix', top:{}};
+const save = () => { try{ localStorage.setItem('pitch-cfg', JSON.stringify(cfg)) }catch{} };
+try{ Object.assign(cfg, JSON.parse(localStorage.getItem('pitch-cfg')||'{}')) }catch{}
+// [volume gate, how clear the pitch must be]
+const SENS = {near:[.004,.15], mid:[.0012,.18], far:[.0003,.25]};
+const T = i => (cfg.nm==='do'?D:N)[i];
+const name = m => T((m%12+12)%12) + (Math.floor(m/12)-1);
+let base = 48, out = 0; // lowest key on screen, C3
+const hz = m => 440*2**((m-69)/12);
+let ac, an, inp, buf, stream, src, mode = '', raf = 0, recent = [], hist = [], lastHeard = 0, praise = 0, low = 41, far = 0, best, demoOsc, timer;
+const reset = () => { best = {lo:999,hi:-1,ok:0,all:0}; hist = []; stats(); draw() };
+
+const place = i => Math.floor(i/12)*7 + X[i%12];
+let keys, pin;
+function build(){
+  let h = '';
+  for(let i=0;i<=26;i++){ const n = N[i%12], full = name(base+i);
+    h += n[1] ? `<button class="b" data-i="${i}" style="left:${place(i)/16*100}%" aria-label="${full}">${cfg.nm==='do'?'':n[0]+'<br>'}♯</button>`
+      : `<button class="w" data-i="${i}" style="left:${(place(i)-.5)/16*100}%" aria-label="${full}">${T(i%12)}</button>`;
+  }
+  $('keys').innerHTML = h + '<div id="pin"></div>';
+  keys = [...document.querySelectorAll('#keys button')]; pin = $('pin'); mark();
+  $('span').textContent = name(base)+' 到 '+name(base+26);
+  $('down').disabled = base<=36; $('up').disabled = base>=60;
+}
+function shift(d){ const b = Math.max(36,Math.min(60,base+d)); out = 0; if(b!==base){ base = b; build() } }
+$('down').onclick = () => shift(-12); $('up').onclick = () => shift(12);
+function settings(){ document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', cfg[b.dataset.set]===b.dataset.v)) }
+document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
+  const k = b.dataset.set; if(k==='bpm'||k==='root'){ if(mode==='game') stop(); cfg[k] = b.dataset.v; pick() }
+  cfg[k] = b.dataset.v; save();
+  settings(); if(b.dataset.set==='nm'){ build(); stats(); draw(); $('note').innerHTML = last===null?'–':big(last); lane() }
+});
+if(!CATS[cfg.cat]) cfg.cat = 'mix';
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+let heard = {good:false, at:-1e9}, stride = 0, vigor = 0, road = 0, then = 0;
+function pen(c){ // a canvas sized to its box, inked in the text colour
+  const w = c.clientWidth, h = c.clientHeight, q = devicePixelRatio||1; if(!w) return null;
+  if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){ c.width = Math.round(w*q); c.height = Math.round(h*q) }
+  const g = c.getContext('2d'); g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h); g.fillStyle = g.strokeStyle = getComputedStyle(c).color; return {g,w,h};
+}
+function put(g,x,y,z,f){ g.save(); g.translate(x,y); g.scale(z,z); f(g); g.restore() }
+// The practice cat: sits while it is quiet, trots when the pitch is off, gallops when it is right.
+function roam(now){
+  requestAnimationFrame(roam); const dt = Math.min(.05,(now-then)/1000); then = now;
+  if($('free').hidden||document.hidden) return; const p = pen($('runner')); if(!p) return; const {g,w,h} = p, base = h-10, k = CATS[cfg.cat], on = now-heard.at<450;
+  vigor += ((on?(heard.good?1:.12):0)-vigor)*Math.min(1,dt*7);
+  if(!still.matches){ stride = (stride+dt*(1.1+1.7*vigor))%1; if(on) road += dt*(70+260*vigor) }
+  put(g,w/2,base,.98,g=>on ? catRun(g,k,stride,vigor) : catSit(g,k,still.matches?0:Math.sin(now/700)));
+  g.globalAlpha = .28; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath();
+  for(let i=-1;i<w/46+1;i++){ const x = i*46-road%46, l = 14+(i*7%3+3)%3*5; g.moveTo(x,base+4); g.lineTo(x+l,base+4) } g.stroke(); g.globalAlpha = 1;
+}
+function rate(n){ const c = $('rate'); c.hidden = false; const p = pen(c); if(!p) return; const full = Math.round(n/20), ink = p.g.fillStyle; c.style.color = 'var(--line)'; const pale = getComputedStyle(c).color; c.style.color = '';
+  for(let i=0;i<5;i++){ p.g.fillStyle = p.g.strokeStyle = i<full?ink:pale; put(p.g,p.w/2+(i-2)*58,p.h-3,.5,g=>catSit(g,CATS[cfg.cat])) } }
+function cats(){
+  $('cats').innerHTML = Object.entries(CATS).map(([k,c])=>`<button data-cat="${k}" aria-pressed="${k===cfg.cat}"><canvas></canvas>${c.name}</button>`).join('');
+  document.querySelectorAll('[data-cat]').forEach(b=>{ b.onclick = ()=>{ cfg.cat = b.dataset.cat; save(); document.querySelectorAll('[data-cat]').forEach(o=>o.setAttribute('aria-pressed',o===b)); chips(); if(G.res) rate(G.res.sum); lane() } });
+  chips();
+}
+function chips(){ document.querySelectorAll('[data-cat]').forEach(b=>{ const p = pen(b.firstChild); if(p) put(p.g,p.w/2+3,p.h-4,.62,g=>catSit(g,CATS[b.dataset.cat])) }) }
+function splash(){
+  const el = $('splash'), t0 = performance.now(), end = still.matches?900:2500; let over = false;
+  const leave = ()=>{ if(over) return; over = true; el.classList.add('out'); setTimeout(()=>el.hidden = true,400) };
+  el.onclick = leave; setTimeout(leave,end);
+  (function run(){ if(el.hidden) return; const p = pen($('dash')), t = performance.now()-t0;
+    if(p) put(p.g,still.matches?p.w/2:-90+(p.w+200)*Math.max(0,t-250)/2200,p.h-8,.95,g=>still.matches?catSit(g,CATS[cfg.cat]):catRun(g,CATS[cfg.cat],t/390%1,1));
+    if(!still.matches) requestAnimationFrame(run) })();
+}
+let last = null;
+const big = r => { const t = T((r%12+12)%12); return t + '<small>'+(Math.floor(r/12)-1)+'</small>' };
+
+function audio(){
+  ac ||= new (window.AudioContext||window.webkitAudioContext)();
+  if(!an){ an = ac.createAnalyser(); an.fftSize = 4096; buf = new Float32Array(4096);
+    // Keep only the singing range, so rumble and hiss do not hide a distant voice.
+    inp = ac.createBiquadFilter(); inp.type = 'highpass'; inp.frequency.value = 75;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2000; inp.connect(lp).connect(an) }
+  return ac.resume();
+}
+// An iPhone can pause the page's audio when the mic opens or closes, and resume() may then never answer.
+const nap = t => new Promise(f=>setTimeout(f,t));
+const wake = () => Promise.race([ac.resume().catch(()=>{}),nap(700)]);
+async function awake(){
+  for(let i=0;i<3;i++){
+    await wake(); const t = ac.currentTime; await nap(120); if(ac.currentTime>t) return true;
+    if(i===1){ try{ ac.close() }catch{} ac = an = null; audio() }
+  }
+  return false;
+}
+setInterval(()=>{ if((mode||!$('show').hidden)&&ac&&ac.state!=='running') ac.resume().catch(()=>{}) },300);
+const route = t => { try{ if(navigator.audioSession) navigator.audioSession.type = t }catch{} };
+let turn = 0, aec = false;
+function closeMic(){ stream?.getTracks().forEach(t=>t.stop()); if(mode!=='demo') src?.disconnect(); stream = null; aec = false }
+// echo = true asks the phone to remove its own loudspeaker sound from the mic, as in a
+// speakerphone call. It is needed while the piano sounds and the singer sings at once.
+async function openMic(echo){
+  const my = ++turn; closeMic(); route('play-and-record');
+  const st = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:echo,noiseSuppression:false,autoGainControl:true}});
+  if(my!==turn){ st.getTracks().forEach(t=>t.stop()); return false }
+  stream = st; aec = echo; if(!cfg.mic){ cfg.mic = true; save() } await wake(); src = ac.createMediaStreamSource(st); src.connect(inp); return true;
+}
+
+// Piano: one recording for every third semitone, shifted by one semitone at most.
+const bank = {};
+function sample(m){
+  const k = Math.round(m/3)*3;
+  return bank[k] ||= fetch('piano/'+k+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer() }).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{
+    const d = b.getChannelData(0), n = Math.round(b.sampleRate/20), env = [];
+    for(let i=0;i+n<=d.length;i+=n){ let e = 0; for(let j=i;j<i+n;j++) e += d[j]*d[j]; env.push(Math.sqrt(e/n)) }
+    return {b, env, k, vol:.16/Math.max(...env)};
+  }).catch(e=>{ delete bank[k]; throw e });
+}
+const AGAIN = 4; // seconds between strikes, so the note never dies away
+let hold = null, leaked;
+function strike(h){
+  const t = ac.currentTime+.02, o = ac.createBufferSource(), g = ac.createGain();
+  o.buffer = h.s.b; o.playbackRate.value = 2**((h.m-h.s.k)/12); g.gain.value = h.s.vol;
+  o.connect(g).connect(h.out); o.start(t);
+  if(h.last) h.last.gain.setTargetAtTime(0,t,.15);
+  h.last = g; h.was = h.at; h.at = t;
+}
+// How loud the piano is now, at most, allowing for the delay from speaker to mic.
+function pianoLevel(h){
+  const e = h.s.env, one = at => { const a = (ac.currentTime-at)*2**((h.m-h.s.k)/12); let v = 0;
+    for(let i=Math.max(0,Math.floor((a-.35)*20));i<=Math.max(0,a*20+2);i++) v = Math.max(v,e[i]||0); return v };
+  const t = ac.currentTime-h.at;
+  return Math.max(one(h.at), h.was&&t<.9 ? one(h.was)*Math.exp(-Math.max(0,t-.35)/.15) : 0)*h.s.vol+1e-6;
+}
+function release(){
+  if(!hold) return; const h = hold; hold = null; clearInterval(h.tick);
+  h.out.gain.setTargetAtTime(0,ac.currentTime,.09); setTimeout(()=>h.out.disconnect(),900);
+  keys.forEach(k=>k.classList.remove('ref')); recent = [];
+}
+function mark(){ keys.forEach(k=>k.classList.toggle('ref',!!hold&&+k.dataset.i===hold.m-base)) }
+async function play(m){
+  if(busy) return;
+  if(hold&&hold.m===m){ release(); $('say').textContent = '已停止標準音'; return }
+  release(); audio(); $('msg').hidden = true; busy = true;
+  let s, listening = true; const got = sample(m); got.catch(()=>{});
+  if(!(mode==='mic'&&aec)) try{
+    if(!navigator.mediaDevices?.getUserMedia) throw 0;
+    if(!await openMic(true)){ busy = false; return }
+    if(mode!=='mic'){ mode = 'mic'; $('go').textContent = '停止'; reset(); loop() }
+  }catch{ stop(); route('playback'); listening = false }
+  try{ s = await got }catch{ busy = false; fail('鋼琴聲沒有載入，請確認網路後再點一次。'); if(mode) $('say').textContent = '正在聽，唱一個長音'; return }
+  busy = false; if(listening&&mode!=='mic') return;
+  const h = hold = {m, s, out:ac.createGain(), start:performance.now(), good:0, prev:0, gap:0, log:[]};
+  h.out.connect(ac.destination); mark(); strike(h);
+  if(listening){
+    $('say').textContent = '跟著唱 '+name(m);
+    h.tick = setInterval(()=>{ if(ac.currentTime-h.at>=AGAIN) strike(h);
+      if(performance.now()-h.start>45000){ release(); $('say').textContent = '休息一下，再點琴鍵重來' } },100);
+  } else {
+    $('say').textContent = '標準音 '+name(m);
+    fail('麥克風沒有開啟，所以標準音只播一次。如果你剛按了「允許」，請再點一次琴鍵。如果你是從 LINE 等 App 裡打開，請改用 Safari 或 Chrome 開啟。');
+    h.tick = setTimeout(()=>{ if(hold===h) release() },4500);
+  }
+}
+// While the piano sounds, decide whether someone is singing. The piano's own pitch and loudness are
+// known, so a voice is: another pitch, a wavering pitch, or simply more sound than the piano makes.
+function singer(h, v, level, now){
+  const piano = pianoLevel(h), age = now-h.start, room = Math.max(h.room||0,.0006);
+  // Until this note has been heard on its own, trust the last one, or at first assume the mic hears it well.
+  const leak = h.leak ?? leaked ?? (age<1500 ? 1 : 0), loud = level>1.6*Math.max(leak*piano,room), louder = level>2.4*Math.max(leak*piano,room,.0015);
+  if(v===null){ h.log = []; if(!louder) h.room = h.room ? h.room+(level-h.room)*.04 : level; return age>500 && louder }
+  h.log.push([now,v]); while(now-h.log[0][0]>400) h.log.shift();
+  const a = h.log.map(x=>x[1]), wander = Math.max(...a)-Math.min(...a), off = Math.abs(v-h.m), octaveOff = off>6;
+  // Dead steady for a moment on its own note: that is the piano, so learn how loudly the mic hears it.
+  if(now-h.log[0][0]>250 && wander<.05 && off<.3){ h.leak = Math.max(level/piano,(h.leak||0)*.995); leaked = h.leak; return false }
+  if(age<500) return false;
+  return loud && (wander>.05 || off>.4 && !octaveOff);
+}
+function follow(h, voice, now){
+  const dt = Math.min(60,now-(h.prev||now)); h.prev = now;
+  if(voice){ h.good += dt+h.gap; h.gap = 0 } else if(h.good && (h.gap += dt)>180) h.good = h.gap = 0;
+  if(h.good>=500){ release(); return true }
+  return false;
+}
+function light(i, good){ keys.forEach(k => { const h = +k.dataset.i===i; k.classList.toggle('hit',h); k.classList.toggle('good',h&&good) }) }
+function show(m){
+  const r = Math.round(m), c = Math.round((m-r)*100), good = Math.abs(c)<=30, i = (r%12+12)%12;
+  last = r; heard = {good, at:performance.now()};
+  $('note').innerHTML = big(r); $('note').className = good?'ok':'off';
+  $('say').textContent = performance.now()<praise ? '換你，繼續唱' : Math.abs(c)<=10 ? '很準' : good ? (c>0?'準，稍微偏高':'準，稍微偏低') : c>0 ? '偏高，往下一點' : '偏低，往上一點';
+  $('hz').textContent = `${cfg.nm==='do'?N[i]:S[i]}　${c>0?'+':c<0?'−':''}${Math.abs(c)} 音分　${hz(m).toFixed(1)} Hz`;
+  $('dot').style.left = 50+c+'%';
+  // The keyboard stays put; it moves an octave only after a note is held outside it.
+  const p = m-base, inside = r>=base && r<=base+26;
+  if(inside){ out = 0; const q = Math.max(0,p), a = Math.floor(q), x = place(a)+(place(a+1)-place(a))*(q-a);
+    pin.style.display = 'block'; pin.style.left = x/16*100+'%'; pin.className = good?'good':''; light(r-base,good);
+  } else { pin.style.display = 'none'; light(-1); if(++out>15) shift(r<base?-12:12) }
+  best.all++; if(good) best.ok++;
+  return r;
+}
+function stats(){
+  $('low').textContent = best.hi<0?'–':name(best.lo); $('high').textContent = best.hi<0?'–':name(best.hi);
+  $('pct').textContent = best.all?Math.round(best.ok/best.all*100)+'%':'–';
+}
+let held = 0, heldFor = 0;
+function loop(){
+  raf = requestAnimationFrame(loop);
+  const now = performance.now(); let m = null;
+  an.getFloatTimeDomainData(buf);
+  let e = 0; for(const v of buf) e += v*v; e = Math.sqrt(e/buf.length);
+  $('lv').style.width = Math.max(0,Math.min(100,(20*Math.log10(e+1e-7)+80)*1.6))+'%';
+  const f = detect(buf, ac.sampleRate, ...SENS[cfg.sens]||SENS.far), v = f ? 69+12*Math.log2(f/440) : null;
+  let mine = v!==null, done = false;
+  if(hold){ const h = hold; mine = singer(h,v,e,now); done = follow(h,mine,now); mine = mine&&v!==null }
+  if(mine){ recent.push(v); if(recent.length>5) recent.shift(); lastHeard = now;
+    if(recent.length>2) m = [...recent].sort((a,b)=>a-b)[recent.length>>1];
+  } else if(now-lastHeard>200){ recent = []; $('note').classList.add('hold'); pin.style.display='none'; light(-1); if(hold) $('say').textContent = '跟著唱 '+name(hold.m) }
+  if(done) praise = now+1500;
+  if(m!==null){
+    const r = show(m);
+    if(r===held) heldFor++; else { held = r; heldFor = 0 }
+    if(heldFor>8){ best.lo = Math.min(best.lo,r); best.hi = Math.max(best.hi,r) }
+    stats();
+    // The chart holds still at 24 white notes; it moves only after a note is held outside it.
+    if(m<low-.5||m>low+40.5){ if(++far>15){ low = Math.max(29,Math.min(53,low+(m<low?-12:12))); far = 0 } } else far = 0;
+  }
+  hist.push([now,m]); while(hist.length && now-hist[0][0]>8000) hist.shift();
+  draw();
+}
+function draw(){
+  const c = $('roll'); if(!c.clientWidth) return; const w = c.clientWidth, h = c.clientHeight, q = devicePixelRatio||1;
+  if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){ c.width = Math.round(w*q); c.height = Math.round(h*q) }
+  const g = c.getContext('2d'), col = v => { c.style.color = `var(${v})`; return getComputedStyle(c).color };
+  const line = col('--line'), dim = col('--dim'), ok = col('--ok'), red = col('--red');
+  g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h);
+  const y = m => h-10-(m-low)*(h-20)/40, now = performance.now(), L = 50;
+  g.font = '13px -apple-system, system-ui'; g.textBaseline = 'middle'; g.lineWidth = 1;
+  for(let m=low;m<=low+40;m++){ const i = m%12; if(N[i][1]) continue;
+    g.globalAlpha = i ? .55 : 1; g.strokeStyle = i ? line : dim; g.beginPath(); g.moveTo(L,y(m)); g.lineTo(w,y(m)); g.stroke(); g.globalAlpha = 1;
+    if(i===0||i===4||i===7){ g.fillStyle = dim; g.fillText(name(m),0,y(m)) }
+  }
+  g.lineWidth = 3.5; g.lineCap = 'round';
+  for(let i=1;i<hist.length;i++){ const [t0,a] = hist[i-1], [t1,b] = hist[i];
+    if(a===null||b===null||Math.abs(a-b)>1.5) continue;
+    g.strokeStyle = Math.abs(b-Math.round(b))<=.3?ok:red;
+    g.beginPath(); g.moveTo(w-(now-t0)/8000*(w-L)*1,y(a)); g.lineTo(w-(now-t1)/8000*(w-L),y(b)); g.stroke();
+  }
+}
+function stop(){
+  cancelAnimationFrame(raf); raf = 0; clearTimeout(timer);
+  closeShow(); turn++; gturn++; G.out?.gain.setTargetAtTime(0,ac.currentTime,.05); G.out = null; if(rec){ rec.node.disconnect(); rec.node.onaudioprocess = null; rec = null } release(); praise = 0; src?.disconnect(); closeMic(); try{demoOsc?.stop()}catch{}
+  stream = src = demoOsc = null; mode = ''; recent = [];
+  names(); G.head = null; G.phase = ''; G.redo = false;
+  $('note').classList.add('hold'); pin.style.display = 'none'; light(-1); $('lv').style.width = 0;
+}
+function fail(t){ $('msg').textContent = t; $('msg').hidden = false; $('say').textContent = '麥克風還沒開' }
+let busy = false;
+async function freeGo(){
+  if(busy) return;
+  if(mode==='mic'){ stop(); $('say').textContent = '已停止'; return }
+  stop(); $('msg').hidden = true; busy = true;
+  try{
+    const ready = audio();
+    if(!navigator.mediaDevices?.getUserMedia) throw {name:'NotAllowedError'};
+    await Promise.race([ready,nap(700)]); if(!await openMic(false)){ busy = false; return }
+    mode = 'mic'; $('go').textContent = '停止'; $('say').textContent = '正在聽，唱一個長音'; reset(); loop();
+  }catch(e){
+    stop();
+    fail(e.name==='NotFoundError' ? '找不到麥克風，請確認裝置有接上麥克風。'
+      : e.name==='NotAllowedError' ? '麥克風沒有開啟。如果你剛按了「允許」，請再按一次「開始」。如果你是從 LINE 等 App 裡打開，請改用 Safari 或 Chrome 開啟。'
+      : '麥克風無法啟動，可能正被其他 App 使用。請關閉後再試一次。');
+  }
+  busy = false;
+}
+async function freeDemo(){
+  if(busy) return;
+  if(mode==='demo'){ stop(); $('say').textContent = '已停止'; return }
+  stop(); $('msg').hidden = true; busy = true; route('playback'); await audio(); busy = false; reset();
+  // Synthetic voice singing the first line of Twinkle Twinkle, some notes deliberately off.
+  const tune = [[60,0],[60,5],[67,-42],[67,-8],[69,12],[69,45],[67,0]], o = ac.createOscillator(), g = ac.createGain(), v = ac.createOscillator(), vg = ac.createGain();
+  o.type = 'sawtooth'; g.gain.value = 0; v.frequency.value = 5.5; vg.gain.value = 12;
+  v.connect(vg).connect(o.detune); o.connect(g); g.connect(inp); g.connect(ac.destination);
+  let t = ac.currentTime+.1;
+  for(const [m,c] of tune){ o.frequency.setValueAtTime(hz(m+c/100),t); g.gain.setTargetAtTime(.09,t,.02); g.gain.setTargetAtTime(0,t+.72,.03); t += .9 }
+  o.start(); v.start(); o.stop(t); v.stop(t); demoOsc = o; src = g;
+  mode = 'demo'; $('demo').textContent = '停止'; $('say').textContent = '示範：電腦合成音'; loop();
+  timer = setTimeout(()=>{ stop(); $('say').textContent = '示範結束，換你唱' }, 6600);
+}
+$('keys').onclick = e => { const k = e.target.closest('button'); if(!k||mode==='demo') return;
+  play(base+ +k.dataset.i) };
+$('clear').onclick = reset;
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode){ stop(); $('say').textContent = '已停止' } });
+// ---- Challenge: the piano plays 16 beats, the singer repeats them, then the pitch is scored.
+let tab = 'free';
+function names(){ $('go').textContent = tab==='game' ? '開始挑戰' : '開始'; $('demo').textContent = tab==='game' ? '只聽旋律' : '看示範' }
+// [semitones above the root, beats]
+const SONGS = {
+  star:['小星星',[[0,1],[0,1],[7,1],[7,1],[9,1],[9,1],[7,2],[5,1],[5,1],[4,1],[4,1],[2,1],[2,1],[0,2]]],
+  tiger:['兩隻老虎',[[0,1],[2,1],[4,1],[0,1],[0,1],[2,1],[4,1],[0,1],[4,1],[5,1],[7,2],[4,1],[5,1],[7,2]]],
+  lamb:['瑪莉有隻小綿羊',[[4,1],[2,1],[0,1],[2,1],[4,1],[4,1],[4,2],[2,1],[2,1],[2,2],[4,1],[7,1],[7,2]]],
+  joy:['歡樂頌',[[4,1],[4,1],[5,1],[7,1],[7,1],[5,1],[4,1],[2,1],[0,1],[0,1],[2,1],[4,1],[4,1.5],[2,.5],[2,2]]],
+  dice:['隨機旋律',null]
+};
+const G = {notes:[], sung:[], res:null, head:null, phase:''};
+let gturn = 0;
+function pick(fresh){
+  if(!SONGS[cfg.song]) cfg.song = 'star';
+  if(cfg.song==='dice'&&(fresh||!SONGS.dice[1])){
+    const sc = [0,2,4,5,7,9]; let i = 0;
+    SONGS.dice[1] = [1,1,1,1,1,1,2,1,1,1,1,1,1,2].map((b,k)=>{ if(k===13) i = 0; else if(k){ const d = [-2,-1,-1,1,1,2][Math.random()*6|0]; i = i+d<0||i+d>5 ? i-d : i+d; i = Math.max(0,Math.min(5,i)) } return [sc[i],b] });
+  }
+  let at = 0; G.notes = SONGS[cfg.song][1].map(([n,b])=>{ const o = {m:+cfg.root+n,at,b}; at += b; return o });
+  G.sung = []; G.res = null; G.head = null; G.clip = null;
+  $('rate').hidden = true;
+  $('gname').textContent = SONGS[cfg.song][0]; $('again').hidden = cfg.song!=='dice';
+  const top = cfg.top?.[cfg.song]; $('num').textContent = '–'; $('num').className = ''; $('gsay').textContent = '先聽一次，再換你唱'; $('gsub').textContent = top ? '最佳成績 '+top+' 分' : '';
+  lane();
+}
+$('song').innerHTML = Object.entries(SONGS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('song').onchange = e => { stop(); cfg.song = e.target.value; save(); pick(true); gameGo(false) };
+$('again').onclick = () => { stop(); pick(true); gameGo(false) };
+const fold = d => ((d+6)%12+12)%12-6; // singing an octave away still counts
+const beat = () => 60/cfg.bpm;
+function lane(){
+  const c = $('lane'), w = c.clientWidth, h = c.clientHeight, q = devicePixelRatio||1; if(!w) return;
+  if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){ c.width = Math.round(w*q); c.height = Math.round(h*q) }
+  const g = c.getContext('2d'), col = v => { c.style.color = `var(${v})`; return getComputedStyle(c).color };
+  const ink = col('--ink'), dim = col('--dim'), line = col('--line'), ok = col('--ok'), red = col('--red'), sun = col('--sun');
+  const ms = G.notes.map(n=>n.m), lo = Math.min(...ms)-2.5, hi = Math.max(...ms)+5, y = m => h-24-(m-lo)/(hi-lo)*(h-30), x = b => b/16*w;
+  g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h); g.textAlign = 'center'; g.font = '13px -apple-system, system-ui';
+  for(let b=0;b<16;b++){ g.strokeStyle = line; g.lineWidth = b===8?2:1; if(b){ g.beginPath(); g.moveTo(x(b),0); g.lineTo(x(b),h-22); g.stroke() }
+    g.fillStyle = G.head!==null&&Math.floor(G.head)===b ? ink : dim; g.fillText(b%8+1,x(b+.5),h-5) }
+  G.notes.forEach((n,i)=>{ const p = G.res?.pts[i], on = G.head!==null&&G.head>=n.at&&G.head<n.at+n.b;
+    g.fillStyle = p===undefined ? (on?sun:dim) : p>=80 ? ok : red; g.globalAlpha = on||p!==undefined?.9:.45;
+    g.beginPath(); g.roundRect ? g.roundRect(x(n.at)+1.5,y(n.m)-6,x(n.b)-3,12,6) : g.rect(x(n.at)+1.5,y(n.m)-6,x(n.b)-3,12); g.fill(); g.globalAlpha = 1;
+    g.fillStyle = ink; g.fillText(T(n.m%12),x(n.at+n.b/2),y(n.m)+18) });
+  g.strokeStyle = ink; g.lineWidth = 2.5; g.lineCap = 'round'; let was = null;
+  for(const [b,v] of G.sung){ const n = G.notes.find(n=>b>=n.at&&b<n.at+n.b); if(!n||v===null){ was = null; continue }
+    const m = n.m+fold(v-n.m); if(was&&Math.abs(was[1]-m)<1.5&&b-was[0]<.3){ g.beginPath(); g.moveTo(x(was[0]),y(was[1])); g.lineTo(x(b),y(m)); g.stroke() } was = [b,m] }
+  if(G.head!==null&&G.head>=0&&G.head<=16){
+    // The cat runs along the tops of the notes and hops from one to the next.
+    const n = G.notes.find(n=>G.head>=n.at&&G.head<n.at+n.b)||G.notes[G.notes.length-1], next = G.notes[G.notes.indexOf(n)+1], left = n.at+n.b-G.head;
+    let foot = y(n.m)-7; if(next&&left<.3){ const t = 1-left/.3; foot += (y(next.m)-y(n.m))*t-14*Math.sin(Math.PI*t) }
+    g.save(); g.translate(Math.max(20,Math.min(w-20,x(G.head))),foot); g.scale(.36,.36); g.fillStyle = g.strokeStyle = ink; G.phase==='wait' ? catSit(g,CATS[cfg.cat],still.matches?0:Math.sin(performance.now()/500)) : catRun(g,CATS[cfg.cat],G.head*1.5%1,.8); g.restore();
+  }
+}
+// Pitch only. The best small delay is found first, so singing slightly behind the beat costs nothing.
+function grade(notes, sung, sec){
+  let best = null;
+  for(let lag=-.12;lag<=.4;lag+=.04){
+    const pts = [], dev = [];
+    for(const n of notes){
+      const a = n.at+lag/sec+Math.min(.25,n.b*.25), z = n.at+n.b+lag/sec-.08, all = sung.filter(s=>s[0]>=a&&s[0]<z), got = all.filter(s=>s[1]!==null).map(s=>fold(s[1]-n.m)*100).sort((p,q)=>p-q);
+      if(!all.length||got.length<all.length*.25){ pts.push(0); dev.push(null); continue }
+      const d = got[got.length>>1]; dev.push(d);
+      pts.push(Math.max(0,Math.min(100,(100-Math.abs(d))/.7))*Math.min(1,got.length/all.length*2));
+    }
+    const sum = pts.reduce((t,p,i)=>t+p*notes[i].b,0)/16; if(!best||sum>best.sum+.01) best = {sum,pts,dev};
+  }
+  return best;
+}
+// Keeps the take in memory as plain samples, with the clock time of sample zero, so it can be laid exactly over the piano.
+let rec = null;
+function record(){
+  const node = ac.createScriptProcessor(4096,1,1), hush = ac.createGain(), rc = rec = {node, parts:[], n:0, from:0, zero:Infinity, rate:ac.sampleRate}; hush.gain.value = 0;
+  node.onaudioprocess = e => { const d = new Float32Array(e.inputBuffer.getChannelData(0)); rc.parts.push(d); rc.n += d.length; rc.zero = Math.min(rc.zero,performance.now()-rc.n/rc.rate*1000);
+    if(G.phase!=='sing') while((rc.n-rc.from)/rc.rate>3){ rc.from += rc.parts.shift().length } };
+  src.connect(node); node.connect(hush).connect(ac.destination);
+}
+function take(start, secs){
+  const rc = rec; if(!rc||!rc.parts.length) return null;
+  const all = new Float32Array(rc.n-rc.from); let at = 0; for(const d of rc.parts){ all.set(d,at); at += d.length }
+  const i = Math.round((start-rc.zero)/1000*rc.rate)-rc.from, b = ac.createBuffer(1,Math.ceil(secs*rc.rate),rc.rate), o = b.getChannelData(0);
+  for(let k=0;k<o.length;k++) o[k] = all[i+k]||0;
+  const lv = []; for(let k=0;k+2048<o.length;k+=2048){ let e = 0; for(let j=k;j<k+2048;j++) e += o[j]*o[j]; lv.push(Math.sqrt(e/2048)) }
+  lv.sort((p,q)=>q-p); return {b, vol:Math.min(60,.15/((lv[lv.length>>2]||0)+1e-5))}; // bring a quiet take up to the piano's level
+}
+const wait = t => new Promise(f=>setTimeout(f,t));
+async function gameGo(sing){
+  if(busy) return;
+  if(mode==='game'){ stop(); $('gsay').textContent = '已停止'; $('num').textContent = '–'; lane(); return }
+  stop(); $('msg').hidden = true; audio(); const my = ++gturn, live = () => my===gturn&&mode==='game';
+  mode = 'game'; scrollTo({top:0,behavior:still.matches?'auto':'smooth'}); $('go').textContent = '停止'; G.sung = []; G.res = null; G.clip = null; $('rate').hidden = true; $('num').textContent = '–'; $('num').className = ''; $('gsub').textContent = ''; $('gsay').textContent = '準備中';
+  try{
+    if(sing&&!cfg.mic){ // the very first time, ask for the mic before the music starts
+      if(!navigator.mediaDevices?.getUserMedia) throw {name:'NotAllowedError'};
+      await openMic(false); if(!live()) return; closeMic();
+    }
+    // The mic is closed while the piano plays, which keeps an iPhone on its loudspeaker.
+    route('playback');
+    const set = await Promise.all(G.notes.map(n=>sample(n.m)));
+    if(!live()) return;
+    if(!await awake()){ if(!live()) return; stop(); $('gsay').textContent = '再點一次就會播放'; $('go').textContent = '播放旋律'; return }
+    if(!live()) return;
+    const sec = beat(), t0 = ac.currentTime+.15, out = G.out = ac.createGain(); out.connect(ac.destination);
+    let seen = -1, since = performance.now();
+    G.notes.forEach((n,i)=>{ const s = set[i], o = ac.createBufferSource(), g = ac.createGain(), t = t0+n.at*sec;
+      o.buffer = s.b; o.playbackRate.value = 2**((n.m-s.k)/12); g.gain.setValueAtTime(s.vol,t); g.gain.setTargetAtTime(0,t+n.b*sec*.92,.06); o.connect(g).connect(out); o.start(t); o.stop(t+n.b*sec+.6) });
+    $('gsay').textContent = sing ? '仔細聽' : '聽旋律'; $('num').textContent = '喵';
+    await new Promise(f=>{ (function tick(){ if(!live()) return f(); G.head = (ac.currentTime-t0)/sec; if(G.head>=16) return f();
+      if(ac.currentTime!==seen){ seen = ac.currentTime; since = performance.now() } else if(performance.now()-since>600){ since = performance.now(); wake() } if(G.head<0) G.head = 0; lane(); raf = requestAnimationFrame(tick) })() });
+    if(!live()) return; G.head = null; lane();
+    if(!sing){ stop(); $('gsay').textContent = '換你，按「開始挑戰」'; $('num').textContent = '–'; return }
+    await openMic(false); if(!live()) return; record();
+    // No countdown: the first sound the singer makes is beat one, then the tune keeps its own tempo.
+    const first = name(G.notes[0].m); let s0 = 0, lead = [], room = .0004, quiet = performance.now()+350, begun = 0;
+    const listen = () => { G.phase = 'wait'; G.sung = []; G.head = 0; lead = []; s0 = 0; begun = performance.now(); quiet = begun+350; $('num').textContent = first.replace(/\d+$/,''); $('gsay').textContent = '換你，開口就開始'; $('gsub').textContent = '第一個音是 '+first+'，準備好再唱'; $('demo').textContent = '重唱' };
+    listen();
+    await new Promise(f=>{ (function tick(){ if(!live()) return f(); raf = requestAnimationFrame(tick);
+      if(G.redo){ G.redo = false; listen() }
+      const now = performance.now(); an.getFloatTimeDomainData(buf); let e = 0; for(const v of buf) e += v*v; e = Math.sqrt(e/buf.length);
+      $('lv').style.width = Math.max(0,Math.min(100,(20*Math.log10(e+1e-7)+80)*1.6))+'%';
+      const fq = detect(buf, ac.sampleRate, ...SENS[cfg.sens]||SENS.far), v = fq ? 69+12*Math.log2(fq/440) : null;
+      if(G.phase==='wait'){
+        if(now-begun>90000){ stop(); $('num').textContent = '–'; $('gsay').textContent = '等太久，先休息一下'; $('gsub').textContent = ''; $('go').textContent = '再挑戰一次'; lane(); return f() }
+        if(v===null||now<quiet||e<room*2){ if(v===null) room += (Math.min(e,.02)-room)*.05; if(!lead.length||now-lead[lead.length-1][0]>90) lead = [] }
+        else lead.push([now,v]);
+        const a = lead.map(x=>x[1]);
+        // A held pitch for 0.12 s is a voice; a click or a cough is not.
+        if(a.length>4&&now-lead[0][0]>=120){
+          if(Math.max(...a)-Math.min(...a)>3) lead.shift();
+          else { s0 = lead[0][0]-40; G.phase = 'sing'; $('gsay').textContent = '唱'; $('gsub').textContent = ''; G.sung = lead.map(([t,m])=>[(t-s0)/1000/sec,m]) }
+        }
+        lane(); return;
+      }
+      const b = (now-s0)/1000/sec;
+      if(b*sec>16*sec+.45){ cancelAnimationFrame(raf); return f() }
+      G.sung.push([b,v]); if(b<16) $('num').textContent = v===null ? '–' : T(((Math.round(v)%12)+12)%12); G.head = Math.min(16,b); lane();
+    })() });
+    if(!live()) return; const sung = G.sung; await nap(120); if(!live()) return; const clip = take(s0,16*sec+.4); stop(); G.sung = sung; G.clip = clip; finish(sung, sec);
+  }catch(e){
+    if(my!==gturn) return; stop(); $('num').textContent = '–'; $('gsay').textContent = '沒有開始';
+    fail(e?.name==='NotFoundError' ? '找不到麥克風，請確認裝置有接上麥克風。' : e?.name==='NotAllowedError' ? '麥克風沒有開啟。如果你剛按了「允許」，請再按一次「開始挑戰」。如果你是從 LINE 等 App 裡打開，請改用 Safari 或 Chrome 開啟。' : '沒有順利載入，請確認網路後再試一次。');
+  }
+}
+function finish(sung, sec){
+  const R = G.res = grade(G.notes,sung,sec), n = Math.round(R.sum), hit = R.pts.filter(p=>p>=80).length, d = R.dev.filter(v=>v!==null);
+  $('num').innerHTML = n+'<small>分</small>'; $('num').className = n>=80?'ok':'';
+  cfg.top = cfg.top||{}; const old = cfg.top[cfg.song]||0, record = n>old; if(record){ cfg.top[cfg.song] = n; save() }
+  $('gsay').textContent = !d.length ? '沒有聽到歌聲' : n>=90 ? '喵～非常準' : n>=75 ? '很不錯' : n>=60 ? '有抓到旋律' : '再練一次會更好';
+  const avg = d.reduce((a,b)=>a+b,0)/(d.length||1), lean = !d.length ? '，請靠近麥克風再試' : Math.abs(avg)<20 ? '' : avg>0 ? '，整體偏高' : '，整體偏低';
+  $('gsub').textContent = `唱準 ${hit} / ${G.notes.length} 個音${lean}${record&&n&&old?'，新紀錄':cfg.top[cfg.song]?'，最佳 '+cfg.top[cfg.song]+' 分':''}`;
+  $('go').textContent = '再挑戰一次'; lane(); rate(n); celebrate(n);
+}
+// The result, in two acts. First the take is replayed over the piano: the black cat runs on the piano's notes,
+// the yellow cat at the height that was sung, so the gap that is heard can be seen. Then the score gets its ending.
+let showing = 0, tape = null;
+function hushTape(){ if(tape){ tape.gain.setTargetAtTime(0,ac.currentTime,.05); tape = null } }
+function closeShow(){ showing++; hushTape(); $('show').hidden = true }
+async function duet(my){ // starts both sounds together; answers with their start time, or null
+  try{ route('playback'); const set = await Promise.all(G.notes.map(n=>sample(n.m))); if(!await awake()||my!==showing) return null;
+    const sec = beat(), t0 = ac.currentTime+.25, out = tape = ac.createGain(); out.connect(ac.destination);
+    G.notes.forEach((n,i)=>{ const s = set[i], o = ac.createBufferSource(), g = ac.createGain(), t = t0+n.at*sec; o.buffer = s.b; o.playbackRate.value = 2**((n.m-s.k)/12);
+      g.gain.setValueAtTime(s.vol*.75,t); g.gain.setTargetAtTime(0,t+n.b*sec*.92,.06); o.connect(g).connect(out); o.start(t); o.stop(t+n.b*sec+.6) });
+    const v = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain(), c = ac.createDynamicsCompressor(); v.buffer = G.clip.b; hp.type = 'highpass'; hp.frequency.value = 90; g.gain.value = G.clip.vol;
+    v.connect(hp).connect(g).connect(c).connect(out); v.start(t0); return t0;
+  }catch{ return null }
+}
+async function chime(list){
+  try{ route('playback'); const set = await Promise.all(list.map(x=>sample(x[0]))); if(!await awake()) return 0; const t0 = ac.currentTime+.05;
+    list.forEach(([m,at,len=.5],i)=>{ const s = set[i], o = ac.createBufferSource(), g = ac.createGain(), t = t0+at; o.buffer = s.b; o.playbackRate.value = 2**((m-s.k)/12);
+      g.gain.setValueAtTime(s.vol*.8,t); g.gain.setTargetAtTime(0,t+len,.12); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+len+1) }) }catch{} }
+function celebrate(n){
+  hushTape(); const my = ++showing, k = CATS[cfg.cat], full = Math.round(n/20), win = n>=80, fine = n>=60, calm = still.matches, R = G.res, sec = beat();
+  let act = G.clip&&R.dev.some(d=>d!==null) ? 'load' : 'end', t0 = 0, ended = 0, lit = {}, high = null; const paws = [], line = [];
+  $('show').hidden = false; $('snum').textContent = act==='end' ? n : 0; $('snum').className = ''; $('ssub').textContent = '黑貓是鋼琴，黃貓是你'; $('ssay').textContent = act==='end' ? '' : '疊在一起聽聽看';
+  $('shear').hidden = act==='end'; $('sclose').textContent = act==='end' ? '看細節' : '跳過'; $('sagain').focus({preventScroll:true});
+  $('sclose').onclick = () => { if(act==='end') closeShow(); else { hushTape(); act = 'end' } };
+  if(act==='load') duet(my).then(t=>{ if(my!==showing||act!=='load') return; if(t===null) act = 'end'; else { t0 = t; act = 'duet' } });
+  (function frame(){
+    if(my!==showing) return; const p = pen($('stage')); if(!p) return; const {g,w,h} = p, ink = g.fillStyle, dim = pale(), now = performance.now(), sun = "#ffb800";
+    const x0 = Math.max(24,w/2-330), x1 = w-x0, base = Math.min(h*.68,h-230), z = Math.min(1.25,w/330); g.lineCap = 'round';
+    const b = act==='duet' ? (ac.currentTime-t0)/sec : 0;
+    if(act==='duet'&&b>=16.3) act = 'end';
+    let v = n;
+    if(act!=='end'){
+      v = 0; G.notes.forEach((q,i)=>{ v += R.pts[i]*q.b/16*Math.max(0,Math.min(1,(b-q.at)/q.b)) });
+      const ms = G.notes.map(q=>q.m), lo = Math.min(...ms)-2.5, hi = Math.max(...ms)+4, top = $('shead').getBoundingClientRect().bottom+8, bot = base+10, Y = m => bot-(m-lo)/(hi-lo)*(bot-top), Xb = q => x0+(x1-x0)*q/16;
+      G.notes.forEach((q,i)=>{ const done = b>=q.at+q.b, on = act==='duet'&&b>=q.at&&!done; g.fillStyle = done ? (R.pts[i]>=80?'#28a745':'#ff3b30') : on ? ink : dim; g.beginPath(); const W = Xb(q.b)-x0-3;
+        g.roundRect ? g.roundRect(Xb(q.at)+1.5,Y(q.m)-4,W,8,4) : g.rect(Xb(q.at)+1.5,Y(q.m)-4,W,8); g.fill() });
+      const cur = G.notes.find(q=>b>=q.at&&b<q.at+q.b)||G.notes[b<1?0:G.notes.length-1], bb = Math.max(0,Math.min(16,b));
+      g.strokeStyle = sun; g.lineWidth = 4; let was = null, mine = null;
+      for(const [t,m] of G.sung){ if(t>b) break; const q = G.notes.find(q=>t>=q.at&&t<q.at+q.b); if(!q||m===null){ was = null; continue } const mm = q.m+fold(m-q.m); if(was&&Math.abs(was[1]-mm)<1.5&&t-was[0]<.3){ g.beginPath(); g.moveTo(Xb(was[0]),Y(was[1])); g.lineTo(Xb(t),Y(mm)); g.stroke() } was = [t,mm]; if(b-t<.35) mine = mm }
+      const next = G.notes[G.notes.indexOf(cur)+1], left = cur.at+cur.b-bb; let foot = Y(cur.m)-5; if(next&&left<.3){ const u = 1-left/.3; foot += (Y(next.m)-Y(cur.m))*u-12*Math.sin(Math.PI*u) }
+      const goal = mine===null ? foot : Y(mine)-5; high = high===null ? goal : high+(goal-high)*.25;
+      const cat = (x,y,c,a) => { g.globalAlpha = a; g.fillStyle = g.strokeStyle = c; put(g,Math.max(x0+4,Math.min(x1-8,x)),y,.46,g=>act==='duet'&&!calm ? catRun(g,k,bb*1.5%1,.8) : catSit(g,k)); g.globalAlpha = 1 };
+      if(mine!==null||b<=0) cat(Xb(bb)-16,high,sun,1); cat(Xb(bb)+6,foot,ink,1);
+      $('snum').textContent = Math.round(v);
+    } else {
+      g.lineWidth = 6; g.strokeStyle = dim; g.beginPath(); g.moveTo(x0,base+8); g.lineTo(x1,base+8); g.stroke();
+      if(n>0){ g.strokeStyle = sun; g.beginPath(); g.moveTo(x0,base+8); g.lineTo(x0+(x1-x0)*n/100,base+8); g.stroke() }
+      if(!ended){ ended = now; $('snum').textContent = n; $('snum').className = win?'ok':''; $('ssay').textContent = $('gsay').textContent; $('ssub').textContent = $('gsub').textContent; $('sclose').textContent = '看細節';
+        if(!calm){ chime(win ? [[60,0,.2],[64,.12,.2],[67,.24,.2],[72,.36,1.4]] : fine ? [[60,0,.3],[64,.2,1]] : [[55,0,.5],[52,.4,1]]);
+          if(win) for(let i=0;i<34;i++) paws.push({x:Math.random()*w,y:-30-Math.random()*h*.7,s:.7+Math.random()*1.1,v:90+Math.random()*130,a:Math.random()*6,r:Math.random()*2-1,c:i%3?ink:sun}) } }
+      const q = (now-ended)/1000, home = w/2; g.fillStyle = g.strokeStyle = ink;
+      if(win){ const c = q%1.1/1.1, up = calm||q>6 ? 0 : Math.max(0,Math.sin(Math.PI*Math.min(1,c/.62))); put(g,home,base+3-up*74,z,g=>up>.02 ? catRun(g,k,.02+.42*Math.min(1,c/.62),1) : catSit(g,k,Math.sin(now/300))) }
+      else if(fine) put(g,home,base+3,z,g=>catSit(g,k,calm?0:Math.sin(now/420),1.5*Math.sin(now/420)));
+      else { put(g,home,base+3,z,g=>catSleep(g,k,calm?0:Math.sin(now/800))); g.font = '600 22px -apple-system, system-ui'; if(!calm) for(let i=0;i<3;i++){ const c = (q/2.4+i/3)%1; g.globalAlpha = Math.sin(Math.PI*c)*.7; g.fillText('z',home+52*z+c*26,base-40-c*56) } g.globalAlpha = 1 }
+      for(const a of paws){ const y = a.y+a.v*q; if(y>h+30) continue; g.fillStyle = a.c; g.globalAlpha = .9; g.save(); g.translate(a.x+14*Math.sin(q*2+a.a),y); g.rotate(a.a+a.r*q); g.scale(a.s,a.s); paw(g); g.restore() } g.globalAlpha = 1;
+    }
+    for(let i=1;i<=5;i++){ const on = act==='end' ? i<=full : v>=i*20-.01; if(on&&!lit[i]) lit[i] = now; const pop = on&&!calm ? 1+.5*Math.exp(-(now-lit[i])/120)*Math.cos((now-lit[i])/60) : 1;
+      g.fillStyle = on ? sun : dim; put(g,w/2+(i-3)*56,base+40,.95*pop,face) }
+    if(!calm||act!=='end') requestAnimationFrame(frame);
+  })();
+}
+function pale(){ return getComputedStyle($('sclose')).backgroundColor }
+function face(g){ const r = 11; g.beginPath(); g.ellipse(0,1,r*1.08,r*.92,0,0,7); g.fill(); for(const d of [-1,1]){ g.beginPath(); g.moveTo(d*r*1.02,-1); g.lineTo(d*r*.92,-r*1.35); g.lineTo(d*r*.18,-r*.75); g.closePath(); g.fill() } }
+$('sagain').onclick = () => { closeShow(); gameGo(true) };
+$('shear').onclick = () => { if(G.res) celebrate(Math.round(G.res.sum)) };
+$('show').onkeydown = e => { if(e.key==='Escape') closeShow() };
+$('go').onclick = () => tab==='game' ? gameGo(true) : freeGo();
+$('demo').onclick = () => tab==='game'&&mode==='game'&&/wait|sing/.test(G.phase) ? G.redo = true : tab==='game' ? gameGo(false) : freeDemo();
+function go(t){ if(t===tab) return; stop(); $('msg').hidden = true; tab = t; $('free').hidden = t!=='free'; $('game').hidden = t!=='game';
+  $('t-free').setAttribute('aria-pressed',t==='free'); $('t-game').setAttribute('aria-pressed',t==='game'); names(); t==='game' ? pick() : draw(); scrollTo(0,0); if(t==='game') gameGo(false) }
+$('t-free').onclick = () => go('free'); $('t-game').onclick = () => go('game');
+const ro = new ResizeObserver(()=>{ draw(); lane(); chips() }); ro.observe($('lane')); ro.observe($('roll'));
+$('song').value = cfg.song; settings(); build(); pick(); reset(); cats(); splash(); requestAnimationFrame(roam);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',chips); new MutationObserver(chips).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
